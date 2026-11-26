@@ -2,6 +2,59 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Run FoodExpress (API + app in Chrome)",
+      "dependsOn": ["Backend: run API (cmd)", "Frontend: run in Chrome (cmd)", "Open app in Chrome"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: run API (cmd)",
+      "type": "process",
+      "command": "D:\\dev\\cargo\\bin\\cargo.exe",
+      "args": ["run"],
+      "options": {
+        "cwd": "${workspaceFolder}/backend",
+        "env": {
+          "RUSTUP_HOME": "D:\\dev\\rustup",
+          "CARGO_HOME": "D:\\dev\\cargo",
+          "PATH": "D:\\dev\\cargo\\bin;D:\\dev\\mingw64\\bin;${env:PATH}"
+        }
+      },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "foodexpress" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: run in Chrome (cmd)",
+      "type": "process",
+      "command": "D:\\dev\\flutter\\bin\\cache\\dart-sdk\\bin\\dart.exe",
+      "args": [
+        "--packages=D:\\dev\\flutter\\packages\\flutter_tools\\.dart_tool\\package_config.json",
+        "D:\\dev\\flutter\\bin\\cache\\flutter_tools.snapshot",
+        "run", "-d", "web-server",
+        "--web-port", "5000", "--web-hostname", "localhost"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/frontend",
+        "env": {
+          "FLUTTER_ROOT": "D:\\dev\\flutter",
+          "PATH": "D:\\dev\\flutter\\bin;D:\\Git\\cmd;${env:PATH}"
+        }
+      },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "foodexpress" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Open app in Chrome",
+      "type": "process",
+      "command": "C:\\Windows\\System32\\cmd.exe",
+      "args": ["/d", "/c", "ping -n 45 127.0.0.1 >nul & start \"\" chrome http://localhost:5000"],
+      "presentation": { "reveal": "silent", "panel": "dedicated", "group": "foodexpress" },
+      "problemMatcher": []
+    },
+    {
       "label": "Backend: run API",
       "type": "shell",
       "command": "cargo run",

@@ -338,7 +338,7 @@ class _PromoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 260,
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         gradient: LinearGradient(colors: _gradients[index % _gradients.length]),
         borderRadius: BorderRadius.circular(16),
@@ -352,6 +352,8 @@ class _PromoCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Use code ${coupon.code}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                       color: Colors.white, fontWeight: FontWeight.w900, fontSize: 15)),
               const SizedBox(height: 2),
