@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Flutter: Chrome",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/frontend",
+      "program": "lib/main.dart",
+      "deviceId": "chrome"
+    },
+    {
+      "name": "Flutter: Default device",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/frontend",
+      "program": "lib/main.dart"
+    },
+    {
+      "name": "Rust API (debug)",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": { "args": ["build", "--manifest-path=backend/Cargo.toml"] },
+      "cwd": "${workspaceFolder}/backend"
+    }
+  ]
+}

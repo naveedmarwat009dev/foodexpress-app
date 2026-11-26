@@ -1,0 +1,14 @@
+# Rust
+backend/target/
+backend/.env
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+
+# Flutter
+frontend/.dart_tool/
+frontend/build/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/pubspec.lock
+.DS_Store

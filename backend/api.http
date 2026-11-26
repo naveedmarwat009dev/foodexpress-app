@@ -1,0 +1,108 @@
+### FoodExpress API — open in VS Code with the "REST Client" extension and click "Send Request"
+@base = http://localhost:8080/api
+
+### Health
+GET {{base}}/health
+
+### App config (fees, tax, wallets)
+GET {{base}}/config
+
+### Categories
+GET {{base}}/categories
+
+### Menu — filter, search, sort
+GET {{base}}/foods?category=Pizzas&sort=price_asc&limit=5
+
+### Search
+GET {{base}}/foods?search=chicken&veg=false&sort=rating
+
+### Register
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "name": "Test User", "email": "test@example.com", "password": "secret123", "phone": "0300-0000000" }
+
+### Login (customer) — copy the token into @token below
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "customer@foodexpress.com", "password": "customer123" }
+
+###
+@token = {{login.response.body.token}}
+
+### Current user
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+### Validate a coupon
+POST {{base}}/coupons/validate
+Content-Type: application/json
+
+{ "code": "WELCOME20", "subtotal": 1500 }
+
+### Place an order (server recalculates all prices)
+POST {{base}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "items": [ { "food_id": 1, "qty": 2 }, { "food_id": 58, "qty": 1 } ],
+  "is_delivery": true,
+  "address": "House 12, Gulberg III, Lahore",
+  "phone": "0300-1111111",
+  "payment_method": "COD",
+  "coupon_code": "FOOD10"
+}
+
+### My orders
+GET {{base}}/orders
+Authorization: Bearer {{token}}
+
+### Order detail with status history
+GET {{base}}/orders/1
+Authorization: Bearer {{token}}
+
+### Toggle favourite
+POST {{base}}/favorites/5
+Authorization: Bearer {{token}}
+
+### Add a review
+POST {{base}}/foods/1/reviews
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "rating": 5, "comment": "Crispy and juicy!" }
+
+### ---------- ADMIN ----------
+# @name adminLogin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@foodexpress.com", "password": "admin123" }
+
+###
+@admin = {{adminLogin.response.body.token}}
+
+### Dashboard stats
+GET {{base}}/admin/stats
+Authorization: Bearer {{admin}}
+
+### Active orders
+GET {{base}}/admin/orders?status=active
+Authorization: Bearer {{admin}}
+
+### Advance order status (pending -> confirmed -> preparing -> ready -> out_for_delivery -> delivered)
+PATCH {{base}}/admin/orders/1/status
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "status": "confirmed", "note": "Accepted by kitchen" }
+
+### Add a menu item
+POST {{base}}/admin/foods
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "name": "Chicken Karahi (Full)", "description": "Family size", "price": 2200, "category_id": 4, "prep_time_mins": 35, "is_spicy": true }
